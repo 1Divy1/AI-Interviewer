@@ -1,0 +1,137 @@
+.start-screen {
+  min-height: calc(100vh - 200px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+}
+
+.start-content {
+  width: 100%;
+  max-width: 480px;
+}
+
+.start-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.start-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1.5rem;
+  background: linear-gradient(135deg, var(--primary-light), #e0e7ff);
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.start-icon svg {
+  width: 32px;
+  height: 32px;
+  color: var(--primary);
+}
+
+.start-header h1 {
+  margin-bottom: 0.75rem;
+}
+
+.start-description {
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.start-form {
+  background-color: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.input-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.topic-input {
+  font-size: 1rem;
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--error-light);
+  border-radius: var(--radius);
+  color: var(--error);
+  font-size: 0.875rem;
+}
+
+.error-message svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.start-info {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.info-item svg {
+  width: 18px;
+  height: 18px;
+  color: var(--success);
+}
+
+@media (max-width: 640px) {
+  .start-screen {
+    padding: 1.5rem 1rem;
+    align-items: flex-start;
+    padding-top: 2rem;
+  }
+
+  .start-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .start-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .start-form {
+    padding: 1.5rem;
+  }
+
+  .start-info {
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: center;
+  }
+}

@@ -1,0 +1,31 @@
+.interview-screen {
+  padding-bottom: 2rem;
+}
+
+.interview-header {
+  margin-bottom: 1.5rem;
+}
+
+.topic-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  background-color: var(--primary-light);
+  color: var(--primary);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.topic-badge svg {
+  width: 16px;
+  height: 16px;
+}
+
+.interview-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}

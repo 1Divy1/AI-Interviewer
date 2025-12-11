@@ -1,0 +1,27 @@
+.question-card {
+  border-left: 4px solid var(--primary);
+}
+
+.question-header {
+  margin-bottom: 1rem;
+}
+
+.question-number {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+}
+
+.question-text {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+
+@media (max-width: 640px) {
+  .question-text {
+    font-size: 1rem;
+  }
+}
