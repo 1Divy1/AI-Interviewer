@@ -4,6 +4,7 @@ import { interviewApi } from '../../api/interviewApi'
 import ProgressBar from '../common/ProgressBar'
 import QuestionCard from './QuestionCard'
 import AnswerInput from './AnswerInput'
+import Button from '../common/Button'
 import './InterviewScreen.css'
 
 const TOTAL_QUESTIONS = 4
@@ -17,7 +18,9 @@ function InterviewScreen() {
   const [currentQuestion, setCurrentQuestion] = useState('')
   const [questionNumber, setQuestionNumber] = useState(1)
   const [answer, setAnswer] = useState('')
+  const [submittedAnswer, setSubmittedAnswer] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isCompleted, setIsCompleted] = useState(false)
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -37,26 +40,27 @@ function InterviewScreen() {
     setError('')
 
     try {
-      if (questionNumber < TOTAL_QUESTIONS) {
-        const data = await interviewApi.submitAnswer(sessionId, answer.trim())
+      const data = await interviewApi.submitAnswer(sessionId, answer.trim())
+
+      if (data.completed) {
+        // Interview complete - show View Results button
+        setSubmittedAnswer(answer.trim())
+        setIsCompleted(true)
+      } else {
+        // More questions to go
         setCurrentQuestion(data.question)
         setQuestionNumber((prev) => prev + 1)
         setAnswer('')
-      } else {
-        // For the last question, submit the answer (backend stores it but throws error
-        // because there's no Q5), then navigate to feedback
-        try {
-          await interviewApi.submitAnswer(sessionId, answer.trim())
-        } catch {
-          // Expected error - backend stores the answer but throws because no next question
-        }
-        navigate(`/feedback/${sessionId}`, { state: { topic } })
       }
     } catch (err) {
       setError(err.message || 'Failed to submit answer. Please try again.')
     } finally {
       setIsSubmitting(false)
     }
+  }
+
+  const handleViewResults = () => {
+    navigate(`/feedback/${sessionId}`, { state: { topic } })
   }
 
   if (!sessionId) {
@@ -82,14 +86,26 @@ function InterviewScreen() {
             questionNumber={questionNumber}
           />
 
-          <AnswerInput
-            value={answer}
-            onChange={setAnswer}
-            onSubmit={handleSubmit}
-            isSubmitting={isSubmitting}
-            isLastQuestion={questionNumber === TOTAL_QUESTIONS}
-            error={error}
-          />
+          {isCompleted ? (
+            <div className="completed-section">
+              <div className="submitted-answer">
+                <label>Your Answer:</label>
+                <p>{submittedAnswer}</p>
+              </div>
+              <Button size="large" onClick={handleViewResults}>
+                View Results
+              </Button>
+            </div>
+          ) : (
+            <AnswerInput
+              value={answer}
+              onChange={setAnswer}
+              onSubmit={handleSubmit}
+              isSubmitting={isSubmitting}
+              isLastQuestion={questionNumber === TOTAL_QUESTIONS}
+              error={error}
+            />
+          )}
         </div>
       </div>
     </div>

@@ -29,3 +29,32 @@
   flex-direction: column;
   gap: 1.5rem;
 }
+
+.completed-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.submitted-answer {
+  width: 100%;
+  background-color: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+}
+
+.submitted-answer label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--gray-500);
+  margin-bottom: 0.5rem;
+}
+
+.submitted-answer p {
+  color: var(--gray-700);
+  line-height: 1.6;
+  margin: 0;
+}
