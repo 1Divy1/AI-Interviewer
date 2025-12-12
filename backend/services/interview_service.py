@@ -36,7 +36,7 @@ class InterviewService:
         prompt = self.llm_service.get_first_question_prompt(topic)
         return self.llm_service.inference(prompt)
 
-    def generate_follow_up_question(self, session_id: int, user_answer: str) -> str:
+    def generate_follow_up_question(self, session_id: int, user_answer: str) -> Dict:
         if session_id not in self.sessions:
             raise ValueError(f"Session {session_id} not found")
 
@@ -47,7 +47,8 @@ class InterviewService:
         next_index = session["current_question_index"] + 1
 
         if next_index > 4:
-            raise ValueError("Interview already completed (max 4 questions)")
+            # Interview complete - return completion status
+            return {"completed": True, "question": None}
 
         prompt = self.llm_service.get_follow_up_prompt(
             topic=session["topic"],
@@ -59,9 +60,17 @@ class InterviewService:
         session["questions"].append(next_question)
         session["current_question_index"] = next_index
 
-        return next_question
+        return {"completed": False, "question": next_question}
 
     def generate_feedback(self, session_id: int) -> str:
+        # Check if feedback was already generated (session in storage)
+        try:
+            completed_session = self.storage.get_session(session_id)
+            if "feedback" in completed_session:
+                return completed_session["feedback"]
+        except ValueError:
+            pass  # Session not in storage, continue with active session
+
         if session_id not in self.sessions:
             raise ValueError(f"Session {session_id} not found")
 
